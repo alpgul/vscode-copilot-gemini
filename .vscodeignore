@@ -1,0 +1,10 @@
+src/
+docs/
+.github/
+.gitignore
+tsconfig.json
+*.ts
+!out/
+node_modules/
+
+

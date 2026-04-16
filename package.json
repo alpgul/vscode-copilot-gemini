@@ -1,0 +1,144 @@
+{
+  "name": "vscode-copilot-gemini",
+  "displayName": "Gemini Copilot",
+  "description": "Integrate Google Gemini AI models into VS Code Copilot chat with OAuth authentication",
+  "icon": "images/gemini_logo.png",
+  "version": "1.0.0",
+  "publisher": "alpgul",
+  "license": "MIT",
+  "keywords": [
+    "gemini",
+    "google",
+    "ai",
+    "copilot",
+    "language-model",
+    "code-assistant"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/alpgul/vscode-copilot-gemini.git"
+  },
+  "bugs": {
+    "url": "https://github.com/alpgul/vscode-copilot-gemini/issues"
+  },
+  "homepage": "https://github.com/alpgul/vscode-copilot-gemini#readme",
+  "galleryBanner": {
+    "color": "#1a1a2e",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.108.0"
+  },
+  "categories": [
+    "AI",
+    "Chat",
+    "Other"
+  ],
+  "activationEvents": [
+    "onLanguageModelChatContext"
+  ],
+  "contributes": {
+    "languageModelChatProviders": [
+      {
+        "vendor": "gemini-cli",
+        "displayName": "Gemini CLI",
+        "managementCommand": "gemini-copilot.manage",
+        "modelSelector": [
+          {
+            "vendor": "gemini-cli",
+            "kind": "text"
+          }
+        ]
+      },
+      {
+        "vendor": "gemini-api",
+        "displayName": "Gemini API (AI Studio)",
+        "managementCommand": "gemini-copilot.manage",
+        "modelSelector": [
+          {
+            "vendor": "gemini-api",
+            "kind": "text"
+          }
+        ]
+      }
+    ],
+    "commands": [
+      {
+        "command": "gemini-copilot.login",
+        "title": "Gemini Copilot: Login (CLI)"
+      },
+      {
+        "command": "gemini-copilot.authenticate",
+        "title": "Gemini Copilot: Set API Key (API)"
+      },
+      {
+        "command": "gemini-copilot.manage",
+        "title": "Gemini Copilot: Manage"
+      },
+      {
+        "command": "gemini-copilot.logout",
+        "title": "Gemini Copilot: Logout"
+      }
+    ],
+    "configuration": {
+      "title": "Gemini Copilot",
+      "properties": {
+        "gemini.provider": {
+          "type": "string",
+          "default": "gemini-cli",
+          "enum": [
+            "gemini-cli",
+            "gemini-api"
+          ],
+          "enumDescriptions": [
+            "Use Gemini CLI with OAuth authentication",
+            "Use Gemini API (AI Studio) with API Key"
+          ],
+          "description": "Preferred Gemini provider."
+        },
+        "gemini.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Gemini API Key for AI Studio provider.",
+          "password": true
+        },
+        "gemini.cli.projectId": {
+          "type": "string",
+          "default": "",
+          "description": "GCP Project ID for Gemini CLI provider (optional)."
+        }
+      }
+    }
+
+  },
+  "main": "./out/extension.js",
+  "type": "commonjs",
+  "scripts": {
+    "vscode:prepublish": "npm run build",
+    "download-api": "dts dev",
+    "postdownload-api": "dts main",
+    "postinstall": "npm run download-api",
+    "build": "node esbuild.config.mjs",
+    "lint": "eslint",
+    "format": "prettier --write .",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.13.0",
+    "@stylistic/eslint-plugin": "^2.9.0",
+    "@types/node": "^22",
+    "@types/vscode": "1.108.1",
+    "@vscode/dts": "^0.4.1",
+    "@vscode/vsce": "^3.7.1",
+    "esbuild": "^0.28.0",
+    "eslint": "^9.13.0",
+    "prettier": "^3.1.0",
+    "typescript": "5.9.3",
+    "typescript-eslint": "^8.39.0"
+  },
+  "dependencies": {
+    "@google/genai": "1.30.0",
+    "google-auth-library": "9.15.1"
+  }
+}
